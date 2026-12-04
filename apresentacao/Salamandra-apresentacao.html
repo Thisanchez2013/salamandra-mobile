@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salamandra — Apresentação PIC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{--dark:#141311;--surface:#1F1D19;--line:#36322A;--light:#F5F1E6;--ink:#1A1813;--gold:#D4AF37;--gold-deep:#8A6D12;--soft:#C9C2B0;--soft-dark:#4D473B;}
+section{padding:128px;font-family:'Inter',Arial,sans-serif;box-sizing:border-box;}
+section.dark{background:#141311;color:#F5F1E6;}
+section.light{background:#F5F1E6;color:#1A1813;}
+section.gold{background:#D4AF37;color:#141311;}
+h1,h2,h3,.num,.big{font-family:'Space Grotesk',Arial,sans-serif;margin:0;}
+h1{font-size:120px;line-height:1.0;font-weight:700;letter-spacing:-3px;}
+h2{font-size:72px;line-height:1.08;font-weight:700;letter-spacing:-1.5px;}
+h3{font-size:32px;line-height:1.2;font-weight:600;}
+p{font-size:24px;line-height:1.5;margin:0;}
+.eyebrow{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin:0 0 24px 0;}
+.dark .eyebrow{color:#D4AF37;}
+.light .eyebrow{color:#8A6D12;}
+.gold .eyebrow{color:#141311;}
+.dark .body{color:#C9C2B0;}
+.light .body{color:#4D473B;}
+.lead{font-size:32px;line-height:1.45;}
+.gold-text{color:#D4AF37;}
+.head{animation:rise .6s ease-out both;}
+.r1{animation:rise .6s ease-out .15s both;}
+.r2{animation:rise .6s ease-out .3s both;}
+.r3{animation:rise .6s ease-out .45s both;}
+.r4{animation:rise .6s ease-out .6s both;}
+.r5{animation:rise .6s ease-out .75s both;}
+@keyframes rise{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:none;}}
+@keyframes fadein{from{opacity:0;}to{opacity:1;}}
+.footer{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between;}
+.footer p{font-size:24px;}
+.dark .footer p{color:#8F8877;}
+.light .footer p{color:#6B6455;}
+/* capa */
+.cover-ring{position:absolute;right:-180px;top:-120px;width:900px;height:900px;animation:fadein 1.2s ease-out both;}
+.cover-ring2{position:absolute;right:20px;top:80px;width:500px;height:500px;opacity:.55;animation:fadein 1.2s ease-out .3s both;}
+.cover-dot{position:absolute;right:240px;top:300px;width:60px;height:60px;animation:fadein 1s ease-out .6s both;}
+.cover-main{display:flex;flex-direction:column;justify-content:flex-end;height:824px;width:1200px;}
+.cover-main h1{font-size:160px;letter-spacing:-5px;}
+.cover-sub{font-size:44px;line-height:1.25;margin-top:24px;font-family:'Space Grotesk',Arial,sans-serif;font-weight:400;}
+.cover-team{margin-top:64px;color:#C9C2B0;}
+/* cards */
+.cards{display:grid;gap:24px;margin-top:64px;}
+.cards.c3{grid-template-columns:repeat(3,1fr);}
+.cards.c4{grid-template-columns:repeat(4,1fr);}
+.card{padding:40px;border-radius:20px;}
+.dark .card{background:#1F1D19;border:1px solid #36322A;}
+.light .card{background:#FBF9F3;border:1px solid #E2DBC8;}
+.card h3{margin:16px 0 12px 0;}
+.card .num{font-size:24px;font-weight:700;letter-spacing:2px;}
+.dark .card .num{color:#D4AF37;}
+.light .card .num{color:#8A6D12;}
+.card .body{font-size:24px;line-height:1.45;}
+.cards.c4 .card{padding:32px;}
+.cards.c4 .card h3{font-size:30px;}
+/* fluxo arquitetura */
+.flow{display:flex;align-items:center;gap:20px;margin-top:64px;}
+.step{flex:1;padding:32px;border-radius:20px;background:#FBF9F3;border:1px solid #E2DBC8;}
+.step.db{background:#1A1813;border-color:#1A1813;}
+.step.db h3{color:#D4AF37;}
+.step.db .body{color:#C9C2B0;}
+.step h3{margin:0 0 8px 0;}
+.arrow{width:48px;height:28px;flex:none;}
+.chips{display:flex;flex-wrap:wrap;gap:16px;margin-top:64px;}
+.chip{font-size:24px;padding:14px 28px;border-radius:999px;background:#1A1813;color:#F5F1E6;}
+.chip b{color:#D4AF37;font-weight:600;}
+/* duas colunas */
+.split{display:flex;gap:96px;align-items:flex-start;}
+.split .col-text{width:620px;flex:none;}
+.split .col-vis{flex:1;}
+.points{margin-top:40px;display:flex;flex-direction:column;gap:28px;}
+.point{padding-left:28px;border-left:4px solid #D4AF37;}
+.point h3{font-size:28px;margin:0 0 6px 0;}
+.point .body{font-size:24px;}
+/* fifo */
+.lot{border-radius:20px;padding:32px;margin-bottom:24px;background:#1F1D19;border:1px solid #36322A;}
+.lot-top{display:flex;justify-content:space-between;}
+.lot-top h3{font-size:30px;}
+.lot-top p{color:#C9C2B0;}
+.bar{display:flex;height:44px;margin-top:20px;border-radius:10px;overflow:hidden;background:#2A2722;}
+.bar .used{background:#D4AF37;}
+.bar .rest{background:#4A443A;}
+.lot .legend{margin-top:14px;color:#C9C2B0;}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding:28px 32px;border-radius:20px;background:#D4AF37;color:#141311;}
+.total h3{font-size:30px;}
+.total .big{font-size:44px;font-weight:700;}
+/* tabela */
+table.perm{border-collapse:collapse;width:100%;margin-top:8px;}
+table.perm th,table.perm td{font-size:24px;padding:18px 20px;text-align:left;border-bottom:1px solid #E2DBC8;}
+table.perm th{font-family:'Space Grotesk',Arial,sans-serif;font-weight:600;color:#8A6D12;letter-spacing:1px;}
+table.perm td.yes{font-weight:600;color:#1A1813;}
+table.perm td.no{color:#8C8576;}
+/* statement */
+.statement{display:flex;flex-direction:column;justify-content:center;height:824px;}
+.statement h2{font-size:96px;line-height:1.05;letter-spacing:-2.5px;max-width:1500px;}
+.statement .lead{margin-top:48px;max-width:1300px;color:#2E2A22;}
+.tags{display:flex;gap:16px;margin-top:56px;flex-wrap:wrap;}
+.tag{font-size:24px;font-weight:600;padding:12px 26px;border-radius:999px;border:2px solid #141311;}
+/* números */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px;}
+.stat{padding:40px;border-radius:20px;background:#1F1D19;border:1px solid #36322A;}
+.stat .big{font-size:120px;font-weight:700;line-height:1;color:#D4AF37;letter-spacing:-3px;}
+.stat p{margin-top:16px;color:#C9C2B0;}
+/* demo */
+.route{display:flex;flex-direction:column;gap:0;margin-top:56px;}
+.rstep{display:flex;align-items:center;gap:32px;padding:22px 0;border-top:1px solid #E2DBC8;}
+.rstep:last-child{border-bottom:1px solid #E2DBC8;}
+.rstep .num{font-size:32px;font-weight:700;color:#8A6D12;width:64px;flex:none;}
+.rstep h3{width:420px;flex:none;}
+.rstep .body{font-size:24px;}
+/* encerramento */
+.end{display:flex;flex-direction:column;justify-content:space-between;height:824px;}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+.member{padding-top:24px;border-top:2px solid #D4AF37;}
+.member h3{font-size:32px;}
+.member p{color:#C9C2B0;margin-top:8px;}
+/* etiquetas */
+.sheet{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:32px;border-radius:20px;background:#F5F1E6;}
+.label{background:#FBF9F3;border:1px solid #E2DBC8;border-radius:10px;padding:16px;display:flex;flex-direction:column;align-items:center;}
+.label svg{width:100%;height:64px;}
+.label p{font-size:24px;color:#1A1813;font-weight:600;margin-top:6px;}
+.sheet-cap{margin-top:20px;color:#C9C2B0;}
+.stats .stat .big{font-size:96px;}
+.split h2{font-size:60px;}
+/* banco de dados */
+.code{font-family:'JetBrains Mono','Courier New',monospace;}
+.timeline{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;margin-top:64px;}
+.tstep{padding-top:24px;border-top:3px solid #D4AF37;}
+.tstep .num{font-size:24px;font-weight:700;color:#D4AF37;}
+.tstep h3{font-size:28px;margin:10px 0 8px 0;}
+.tstep .body{font-size:24px;line-height:1.4;}
+.tables{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;}
+.tbl{padding:24px 28px;border-radius:16px;background:#FBF9F3;border:1px solid #E2DBC8;}
+.tbl h3{font-family:'JetBrains Mono','Courier New',monospace;font-size:26px;font-weight:600;color:#1A1813;}
+.tbl .body{margin-top:6px;}
+.tbl.key{background:#1A1813;border-color:#1A1813;}
+.tbl.key h3{color:#D4AF37;}
+.tbl.key .body{color:#C9C2B0;}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px;}
+.ba-card{padding:40px;border-radius:20px;}
+.dark .ba-card.before{background:#1F1D19;border:1px solid #36322A;}
+.dark .ba-card.after{background:#1F1D19;border:2px solid #D4AF37;}
+.light .ba-card.before{background:#ECE6D6;border:1px solid #E2DBC8;}
+.light .ba-card.after{background:#FBF9F3;border:2px solid #8A6D12;}
+.ba-card .tag-line{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;font-weight:700;letter-spacing:3px;text-transform:uppercase;}
+.dark .ba-card.before .tag-line{color:#8F8877;}
+.dark .ba-card.after .tag-line{color:#D4AF37;}
+.light .ba-card.before .tag-line{color:#6B6455;}
+.light .ba-card.after .tag-line{color:#8A6D12;}
+.ba-card h3{margin:12px 0 20px 0;}
+.ba-list{display:flex;flex-direction:column;gap:14px;}
+.ba-list p{font-size:24px;line-height:1.4;padding-left:24px;border-left:3px solid #4A443A;}
+.dark .ba-list p{color:#C9C2B0;}
+.light .ba-list p{color:#4D473B;border-left-color:#C9BFA5;}
+.dark .ba-card.after .ba-list p{border-left-color:#D4AF37;}
+.light .ba-card.after .ba-list p{border-left-color:#8A6D12;}
+.vrow{display:flex;align-items:center;gap:20px;margin-top:40px;}
+.vbox{padding:22px 26px;border-radius:16px;background:#1F1D19;border:1px solid #36322A;}
+.vbox h3{font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;font-weight:600;color:#F5F1E6;}
+.vbox p{font-size:24px;color:#C9C2B0;margin-top:4px;}
+.vbox.src{background:transparent;border:1px dashed #6B6455;}
+.vbox.src h3{color:#C9C2B0;}
+.vbox.base{border:2px solid #D4AF37;}
+.vbox.base h3{color:#D4AF37;}
+.vstack{display:flex;flex-direction:column;gap:14px;flex:1;}
+.varrow{width:48px;height:28px;flex:none;}
+.vlabel{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#8F8877;margin-top:48px;}
+.checks{display:flex;flex-direction:column;gap:18px;}
+.check{display:flex;gap:20px;align-items:flex-start;padding:22px 28px;border-radius:16px;background:#FBF9F3;border:1px solid #E2DBC8;}
+.check .ok{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;font-weight:700;color:#F5F1E6;background:#1A1813;border-radius:999px;padding:4px 16px;flex:none;}
+.check h3{font-size:26px;margin:0 0 4px 0;}
+.check .body{font-size:24px;line-height:1.4;}
+/* functions e triggers */
+.concept .kind{font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;font-weight:600;letter-spacing:2px;color:#8A6D12;}
+.concept .inproj{margin-top:20px;padding-top:16px;border-top:1px solid #E2DBC8;font-size:24px;line-height:1.45;color:#1A1813;}
+.concept .inproj b{font-weight:600;}
+.why{margin-top:24px;padding:28px 36px;border-radius:20px;background:#1A1813;color:#F5F1E6;}
+.why p{font-size:24px;line-height:1.5;color:#C9C2B0;}
+.why b{color:#D4AF37;font-weight:600;}
+table.dtable{border-collapse:collapse;width:100%;margin-top:48px;}
+table.dtable th,table.dtable td{font-size:24px;padding:20px 22px;text-align:left;border-bottom:1px solid #36322A;vertical-align:top;}
+table.dtable th{font-family:'Space Grotesk',Arial,sans-serif;font-weight:600;color:#D4AF37;letter-spacing:1px;}
+table.dtable td{color:#C9C2B0;}
+table.dtable td.fn{font-family:'JetBrains Mono','Courier New',monospace;color:#F5F1E6;font-weight:600;}
+.dark .chips .chip{background:#1F1D19;border:1px solid #36322A;}
+.route.tight .rstep{padding:18px 0;}
+.route.tight .rstep h3{width:380px;}
+.codeblock{padding:36px 40px;border-radius:20px;background:#0E0D0B;border:1px solid #36322A;}
+.codeblock p{font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;line-height:1.6;color:#E8E2D2;white-space:pre;}
+.codeblock .kw{color:#D4AF37;font-weight:600;}
+.codeblock .cm{color:#8F8877;}
+.trglist{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;}
+.trglist p{font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;color:#C9C2B0;padding:8px 16px;border-radius:10px;background:#1F1D19;border:1px solid #36322A;}
+.split.wide .col-text{width:820px;}
+
+html,body{margin:0;height:100%;background:#0A0908;overflow:hidden;}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:none;margin:0;}
+#stage>section.on{display:block;}
+#bar{position:fixed;left:0;bottom:0;height:4px;background:#D4AF37;width:0;z-index:10;}
+#hud{position:fixed;right:16px;bottom:14px;font:600 14px Inter,Arial,sans-serif;color:#8F8877;z-index:10;opacity:0;transition:opacity .3s;}
+body.show-hud #hud{opacity:1;}
+</style>
+</head>
+<body>
+<div id="stage">
+<section id="cover" class="dark" data-transition="fade">
+<svg class="cover-ring" viewBox="0 0 900 900" aria-label="círculo decorativo"><circle cx="450" cy="450" r="448" fill="none" stroke="#36322A" stroke-width="2"/></svg>
+<svg class="cover-ring2" viewBox="0 0 500 500" aria-label="círculo decorativo"><circle cx="250" cy="250" r="248" fill="none" stroke="#D4AF37" stroke-width="2"/></svg>
+<svg class="cover-dot" viewBox="0 0 60 60" aria-label="ponto decorativo"><circle cx="30" cy="30" r="30" fill="#D4AF37"/></svg>
+<div class="cover-main">
+<p class="eyebrow head">Projeto Integrador · FATEC</p>
+<h1 class="r1">Salamandra</h1>
+<p class="cover-sub r2">Gestão comercial na palma da mão: clientes, estoque, vendas e relatórios pelo celular.</p>
+<p class="cover-team r3">Thiago Sanchez · Leonardo Lacerda · Thiago Marcelo · João Vitor Bury Aguilar</p>
+</div>
+
+</section>
+<section id="problema" class="light" data-transition="fade">
+<p class="eyebrow head">A origem</p>
+<h2 class="r1">Do computador do balcão<br>para a palma da mão.</h2>
+<div class="cards c3">
+<div class="card r2"><p class="num">01 · PONTO DE PARTIDA</p><h3>Sistema desktop em Java</h3><p class="body">Primeiro desenvolvemos um sistema desktop de gestão comercial para a nossa cliente, uma incensaria.</p></div>
+<div class="card r3"><p class="num">02 · A NECESSIDADE</p><h3>Praticidade no dia a dia</h3><p class="body">No desktop, a gestão depende de estar no computador. O dia a dia pedia algo mais prático.</p></div>
+<div class="card r4"><p class="num">03 · A EVOLUÇÃO</p><h3>Salamandra Mobile</h3><p class="body">Levamos a gestão para o celular: vender, consultar o estoque e ver relatórios de qualquer lugar.</p></div>
+</div>
+
+</section>
+<section id="solucao" class="dark" data-transition="fade">
+<p class="eyebrow head">A solução</p>
+<h2 class="r1">Oito módulos, um só app.</h2>
+<div class="cards c4">
+<div class="card r2"><p class="num">01</p><h3>Login</h3><p class="body">Usuário e senha, sessão salva no aparelho.</p></div>
+<div class="card r2"><p class="num">02</p><h3>Dashboard</h3><p class="body">Faturamento, vendas e alerta de estoque baixo.</p></div>
+<div class="card r3"><p class="num">03</p><h3>Clientes</h3><p class="body">Cadastro com CPF validado e CEP automático.</p></div>
+<div class="card r3"><p class="num">04</p><h3>Produtos</h3><p class="body">Estoque por lote, com custo de cada entrada.</p></div>
+<div class="card r4"><p class="num">05</p><h3>Vendas</h3><p class="body">Nova venda, histórico, detalhe e cancelamento.</p></div>
+<div class="card r4"><p class="num">06</p><h3>Etiquetas</h3><p class="body">Código de barras e QR code em folha A4.</p></div>
+<div class="card r5"><p class="num">07</p><h3>Relatórios</h3><p class="body">Indicadores do período e exportação para Excel.</p></div>
+<div class="card r5"><p class="num">08</p><h3>Auditoria</h3><p class="body">Histórico de tudo que foi criado, editado ou excluído.</p></div>
+</div>
+
+</section>
+<section id="arquitetura" class="light" data-transition="fade">
+<p class="eyebrow head">Arquitetura</p>
+<h2 class="r1">Cada camada com uma responsabilidade.</h2>
+<div class="flow r2">
+<div class="step"><h3>Tela</h3><p class="body">O visual, em React Native com NativeWind.</p></div>
+<svg class="arrow" viewBox="0 0 48 28" aria-label="seta"><path d="M2 14 H40 M30 4 L44 14 L30 24" stroke="#8A6D12" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="step"><h3>Hook</h3><p class="body">A lógica: carregar, filtrar e validar.</p></div>
+<svg class="arrow" viewBox="0 0 48 28" aria-label="seta"><path d="M2 14 H40 M30 4 L44 14 L30 24" stroke="#8A6D12" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="step"><h3>Service</h3><p class="body">O acesso a dados: consultas e gravações.</p></div>
+<svg class="arrow" viewBox="0 0 48 28" aria-label="seta"><path d="M2 14 H40 M30 4 L44 14 L30 24" stroke="#8A6D12" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="step db"><h3>Supabase</h3><p class="body">PostgreSQL, autenticação e regras.</p></div>
+</div>
+<div class="chips r3">
+<p class="chip"><b>Expo SDK 58</b> + React Native</p>
+<p class="chip"><b>TypeScript</b></p>
+<p class="chip"><b>Expo Router</b> · rotas por arquivo</p>
+<p class="chip"><b>NativeWind</b> · Tailwind</p>
+<p class="chip"><b>Supabase</b> · Postgres + Edge Function</p>
+<p class="chip"><b>Expo Camera</b> e <b>Print</b></p>
+<p class="chip"><b>ViaCEP</b> e <b>QuickChart</b></p>
+</div>
+
+</section>
+<section id="etiquetas" class="dark" data-transition="fade">
+<div class="split">
+<div class="col-text">
+<p class="eyebrow head">Etiquetas e leitor</p>
+<h2 class="r1">Do cadastro à prateleira.</h2>
+<div class="points">
+<div class="point r2"><h3>Gerador de etiquetas</h3><p class="body">Folhas A4 no padrão Pimaco, com 10, 20 ou 30 etiquetas por folha.</p></div>
+<div class="point r3"><h3>Barras ou QR code</h3><p class="body">Code 128 ou QR code, impressos direto do celular.</p></div>
+<div class="point r4"><h3>A câmera vira leitor</h3><p class="body">Lê QR, Code 128, EAN-13 e EAN-8 para achar o produto na hora.</p></div>
+</div>
+</div>
+<div class="col-vis r2">
+<div class="sheet">
+<div class="label"><svg viewBox="0 0 120 40" aria-label="código de barras"><g fill="#1A1813"><rect x="4" y="2" width="3" height="36"/><rect x="10" y="2" width="1.5" height="36"/><rect x="14" y="2" width="4" height="36"/><rect x="21" y="2" width="1.5" height="36"/><rect x="25" y="2" width="2.5" height="36"/><rect x="31" y="2" width="4" height="36"/><rect x="38" y="2" width="1.5" height="36"/><rect x="42" y="2" width="3" height="36"/><rect x="48" y="2" width="1.5" height="36"/><rect x="52" y="2" width="4" height="36"/><rect x="59" y="2" width="2" height="36"/><rect x="64" y="2" width="3" height="36"/><rect x="70" y="2" width="1.5" height="36"/><rect x="74" y="2" width="4" height="36"/><rect x="81" y="2" width="2" height="36"/><rect x="86" y="2" width="1.5" height="36"/><rect x="90" y="2" width="3.5" height="36"/><rect x="97" y="2" width="1.5" height="36"/><rect x="101" y="2" width="4" height="36"/><rect x="108" y="2" width="1.5" height="36"/><rect x="112" y="2" width="3" height="36"/></g></svg><p>CAFÉ 500G</p></div>
+<div class="label"><svg viewBox="0 0 40 40" aria-label="QR code"><g fill="#1A1813"><rect x="2" y="2" width="12" height="12"/><rect x="26" y="2" width="12" height="12"/><rect x="2" y="26" width="12" height="12"/></g><g fill="#FBF9F3"><rect x="4.5" y="4.5" width="7" height="7"/><rect x="28.5" y="4.5" width="7" height="7"/><rect x="4.5" y="28.5" width="7" height="7"/></g><g fill="#1A1813"><rect x="6.5" y="6.5" width="3" height="3"/><rect x="30.5" y="6.5" width="3" height="3"/><rect x="6.5" y="30.5" width="3" height="3"/><rect x="17" y="3" width="3" height="3"/><rect x="21" y="8" width="3" height="3"/><rect x="17" y="17" width="4" height="4"/><rect x="24" y="18" width="3" height="3"/><rect x="29" y="22" width="3" height="3"/><rect x="34" y="27" width="3" height="3"/><rect x="18" y="26" width="3" height="3"/><rect x="23" y="31" width="4" height="3"/><rect x="30" y="34" width="3" height="3"/><rect x="3" y="18" width="3" height="3"/><rect x="9" y="21" width="3" height="3"/><rect x="18" y="34" width="3" height="3"/></g></svg><p>AÇÚCAR 1KG</p></div>
+<div class="label"><svg viewBox="0 0 120 40" aria-label="código de barras"><g fill="#1A1813"><rect x="4" y="2" width="3" height="36"/><rect x="10" y="2" width="1.5" height="36"/><rect x="14" y="2" width="4" height="36"/><rect x="21" y="2" width="1.5" height="36"/><rect x="25" y="2" width="2.5" height="36"/><rect x="31" y="2" width="4" height="36"/><rect x="38" y="2" width="1.5" height="36"/><rect x="42" y="2" width="3" height="36"/><rect x="48" y="2" width="1.5" height="36"/><rect x="52" y="2" width="4" height="36"/><rect x="59" y="2" width="2" height="36"/><rect x="64" y="2" width="3" height="36"/><rect x="70" y="2" width="1.5" height="36"/><rect x="74" y="2" width="4" height="36"/><rect x="81" y="2" width="2" height="36"/><rect x="86" y="2" width="1.5" height="36"/><rect x="90" y="2" width="3.5" height="36"/><rect x="97" y="2" width="1.5" height="36"/><rect x="101" y="2" width="4" height="36"/><rect x="108" y="2" width="1.5" height="36"/><rect x="112" y="2" width="3" height="36"/></g></svg><p>ARROZ 5KG</p></div>
+<div class="label"><svg viewBox="0 0 40 40" aria-label="QR code"><g fill="#1A1813"><rect x="2" y="2" width="12" height="12"/><rect x="26" y="2" width="12" height="12"/><rect x="2" y="26" width="12" height="12"/></g><g fill="#FBF9F3"><rect x="4.5" y="4.5" width="7" height="7"/><rect x="28.5" y="4.5" width="7" height="7"/><rect x="4.5" y="28.5" width="7" height="7"/></g><g fill="#1A1813"><rect x="6.5" y="6.5" width="3" height="3"/><rect x="30.5" y="6.5" width="3" height="3"/><rect x="6.5" y="30.5" width="3" height="3"/><rect x="17" y="3" width="3" height="3"/><rect x="21" y="8" width="3" height="3"/><rect x="17" y="17" width="4" height="4"/><rect x="24" y="18" width="3" height="3"/><rect x="29" y="22" width="3" height="3"/><rect x="34" y="27" width="3" height="3"/><rect x="18" y="26" width="3" height="3"/><rect x="23" y="31" width="4" height="3"/><rect x="30" y="34" width="3" height="3"/><rect x="3" y="18" width="3" height="3"/><rect x="9" y="21" width="3" height="3"/><rect x="18" y="34" width="3" height="3"/></g></svg><p>FEIJÃO 1KG</p></div>
+<div class="label"><svg viewBox="0 0 120 40" aria-label="código de barras"><g fill="#1A1813"><rect x="4" y="2" width="3" height="36"/><rect x="10" y="2" width="1.5" height="36"/><rect x="14" y="2" width="4" height="36"/><rect x="21" y="2" width="1.5" height="36"/><rect x="25" y="2" width="2.5" height="36"/><rect x="31" y="2" width="4" height="36"/><rect x="38" y="2" width="1.5" height="36"/><rect x="42" y="2" width="3" height="36"/><rect x="48" y="2" width="1.5" height="36"/><rect x="52" y="2" width="4" height="36"/><rect x="59" y="2" width="2" height="36"/><rect x="64" y="2" width="3" height="36"/><rect x="70" y="2" width="1.5" height="36"/><rect x="74" y="2" width="4" height="36"/><rect x="81" y="2" width="2" height="36"/><rect x="86" y="2" width="1.5" height="36"/><rect x="90" y="2" width="3.5" height="36"/><rect x="97" y="2" width="1.5" height="36"/><rect x="101" y="2" width="4" height="36"/><rect x="108" y="2" width="1.5" height="36"/><rect x="112" y="2" width="3" height="36"/></g></svg><p>LEITE 1L</p></div>
+<div class="label"><svg viewBox="0 0 40 40" aria-label="QR code"><g fill="#1A1813"><rect x="2" y="2" width="12" height="12"/><rect x="26" y="2" width="12" height="12"/><rect x="2" y="26" width="12" height="12"/></g><g fill="#FBF9F3"><rect x="4.5" y="4.5" width="7" height="7"/><rect x="28.5" y="4.5" width="7" height="7"/><rect x="4.5" y="28.5" width="7" height="7"/></g><g fill="#1A1813"><rect x="6.5" y="6.5" width="3" height="3"/><rect x="30.5" y="6.5" width="3" height="3"/><rect x="6.5" y="30.5" width="3" height="3"/><rect x="17" y="3" width="3" height="3"/><rect x="21" y="8" width="3" height="3"/><rect x="17" y="17" width="4" height="4"/><rect x="24" y="18" width="3" height="3"/><rect x="29" y="22" width="3" height="3"/><rect x="34" y="27" width="3" height="3"/><rect x="18" y="26" width="3" height="3"/><rect x="23" y="31" width="4" height="3"/><rect x="30" y="34" width="3" height="3"/><rect x="3" y="18" width="3" height="3"/><rect x="9" y="21" width="3" height="3"/><rect x="18" y="34" width="3" height="3"/></g></svg><p>ÓLEO 900ML</p></div>
+</div>
+<p class="sheet-cap">Ilustração de uma folha de etiquetas.</p>
+</div>
+</div>
+
+</section>
+<section id="relatorios" class="light" data-transition="fade">
+<p class="eyebrow head">Relatórios</p>
+<h2 class="r1">Os números do negócio, por período.</h2>
+<div class="cards c3">
+<div class="card r2"><p class="num">INDICADORES</p><h3>Faturamento, ticket médio e itens vendidos</h3><p class="body">Calculados só com as vendas concluídas.</p></div>
+<div class="card r3"><p class="num">RANKINGS</p><h3>Produtos mais vendidos e melhores clientes</h3><p class="body">Quem mais vende e quem mais compra no período.</p></div>
+<div class="card r4"><p class="num">ALERTAS</p><h3>Estoque baixo</h3><p class="body">Produtos com 10 unidades ou menos, para repor antes de faltar.</p></div>
+</div>
+<div class="chips r5">
+<p class="chip"><b>Exportação para Excel</b> (.xlsx), compartilhada pelo celular</p>
+<p class="chip"><b>Views no banco</b> fazem as contas</p>
+</div>
+
+</section>
+<section id="bd-principio" class="dark" data-transition="fade">
+<p class="eyebrow head">Banco de dados</p>
+<h2 class="r1">A regra importante mora no banco.</h2>
+<p class="lead body r2" style="margin-top:28px;max-width:1500px">A venda, a auditoria e os cálculos dos relatórios saíram do app e foram para o Supabase. Assim o banco garante que tudo fica certo, não importa de onde veio a alteração.</p>
+<div class="timeline">
+<div class="tstep r2"><p class="num">01</p><h3>Levantar a estrutura</h3><p class="body">Leitura de tabelas, chaves, funções e regras RLS.</p></div>
+<div class="tstep r3"><p class="num">02</p><h3>Venda FIFO</h3><p class="body">Função de venda corrigida e protegida.</p></div>
+<div class="tstep r3"><p class="num">03</p><h3>Saldo de estoque</h3><p class="body">Soma dos lotes feita no banco.</p></div>
+<div class="tstep r4"><p class="num">04</p><h3>Auditoria</h3><p class="body">Triggers registram cada alteração.</p></div>
+<div class="tstep r4"><p class="num">05</p><h3>Relatórios</h3><p class="body">Views prontas, agrupadas por dia.</p></div>
+<div class="tstep r5"><p class="num">06</p><h3>Permissões</h3><p class="body">Acesso fechado para quem não fez login.</p></div>
+</div>
+
+</section>
+<section id="bd-tabelas" class="light" data-transition="fade">
+<p class="eyebrow head">Modelo de dados</p>
+<h2 class="r1">Nove tabelas no PostgreSQL.</h2>
+<div class="tables">
+<div class="tbl r2"><h3>perfis</h3><p class="body">Usuários, cargo e se está ativo</p></div>
+<div class="tbl r2"><h3>clientes</h3><p class="body">Clientes cadastrados</p></div>
+<div class="tbl r2"><h3>fornecedores</h3><p class="body">Fornecedores dos produtos</p></div>
+<div class="tbl r3"><h3>produtos</h3><p class="body">Catálogo e preço de venda</p></div>
+<div class="tbl key r3"><h3>lotes_produto</h3><p class="body">Cada entrada de estoque, com quantidade e custo</p></div>
+<div class="tbl r3"><h3>vendas</h3><p class="body">Cliente, vendedor, data, valor e status</p></div>
+<div class="tbl r4"><h3>itens_venda</h3><p class="body">Os produtos de cada venda</p></div>
+<div class="tbl key r4"><h3>itens_venda_lote</h3><p class="body">De qual lote saiu cada item (FIFO)</p></div>
+<div class="tbl r4"><h3>auditoria</h3><p class="body">O registro de todas as alterações</p></div>
+</div>
+
+</section>
+<section id="bd-conceitos" class="light concept" data-transition="fade">
+<p class="eyebrow head">Programação no banco</p>
+<h2 class="r1">Function, trigger e procedure.</h2>
+<div class="cards c3" style="margin-top:48px">
+<div class="card r2" style="translate:217px 0"><p class="kind">FUNCTION</p><h3>Chamada e devolve resultado</h3><p class="body">Recebe parâmetros, roda a lógica e devolve um valor ou uma tabela.</p><p class="inproj"><b>No Salamandra: 3</b><br>venda, cancelamento e auditoria</p></div>
+<div class="card r3" style="translate:342px 0"><p class="kind">TRIGGER</p><h3>Disparado sozinho</h3><p class="body">O banco executa uma function a cada INSERT, UPDATE ou DELETE na tabela.</p><p class="inproj"><b>No Salamandra: 5</b><br>um em cada tabela auditada</p></div>
+</div>
+<div class="why r5"><p><b>Por que functions e não procedures?</b> O app conversa com o banco pelo Supabase com <span class="code">.rpc()</span>, que executa functions. E a venda precisa devolver o resultado: id, valor, custo e lucro.</p></div>
+
+</section>
+<section id="bd-functions" class="dark" data-transition="fade">
+<p class="eyebrow head">Functions</p>
+<h2 class="r1">Quem chama, o que recebe e o que devolve.</h2>
+<table class="dtable r2">
+<tr><th>Function</th><th>Chamada por</th><th>Recebe</th><th>Devolve</th></tr>
+<tr><td class="fn">registrar_venda_fifo</td><td>App, tela Nova venda</td><td>Cliente, observação e itens em JSON</td><td>Id da venda, valor, custo e resultado</td></tr>
+<tr><td class="fn">cancelar_venda</td><td>App, detalhe da venda</td><td>Id da venda</td><td>Nada (void): devolve o estoque aos lotes</td></tr>
+<tr><td class="fn">fn_registrar_auditoria</td><td>Os 5 triggers</td><td>A linha antiga e a nova (OLD e NEW)</td><td>Tipo trigger: grava na auditoria</td></tr>
+<tr><td class="fn">usuario_tem_perfil</td><td>As outras functions</td><td>Lista de cargos permitidos</td><td>Se o usuário tem um desses cargos</td></tr>
+</table>
+<div class="chips r3" style="margin-top:40px">
+<p class="chip"><b>PL/pgSQL</b></p>
+<p class="chip"><b>SECURITY DEFINER</b> com travas próprias</p>
+<p class="chip"><b>search_path vazio</b></p>
+<p class="chip">Só usuários logados executam</p>
+</div>
+
+</section>
+<section id="fifo" class="dark" data-transition="fade">
+<div class="split">
+<div class="col-text">
+<p class="eyebrow head">Estoque por lotes</p>
+<h2 class="r1">O primeiro que entra é o primeiro que sai.</h2>
+<div class="points">
+<div class="point r2"><h3>Custo real por venda</h3><p class="body">Cada entrada vira um lote com o próprio custo, e a venda consome dos lotes mais antigos.</p></div>
+<div class="point r3"><h3>Tudo ou nada</h3><p class="body">Uma única função no banco registra a venda e dá baixa nos lotes. Se algo falhar, nada é gravado.</p></div>
+<div class="point r4"><h3>Cancelou, voltou</h3><p class="body">O cancelamento devolve cada unidade ao lote de onde ela saiu.</p></div>
+</div>
+</div>
+<div class="col-vis">
+<p class="eyebrow r2">Exemplo: venda de 8 unidades</p>
+<div class="lot r2">
+<div class="lot-top"><h3>Lote A · mais antigo</h3><p>5 un · R$ 10,00</p></div>
+<div class="bar"><div class="used" style="width:100%"></div></div>
+<p class="legend">Usa as 5 unidades: R$ 50,00</p>
+</div>
+<div class="lot r3">
+<div class="lot-top"><h3>Lote B · mais novo</h3><p>10 un · R$ 12,00</p></div>
+<div class="bar"><div class="used" style="width:30%"></div><div class="rest" style="width:70%"></div></div>
+<p class="legend">Usa 3 unidades: R$ 36,00 · sobram 7 no lote</p>
+</div>
+<div class="total r4"><h3>Custo da venda</h3><p class="big">R$ 86,00</p></div>
+</div>
+</div>
+
+</section>
+<section id="bd-fifo-passos" class="light" data-transition="fade">
+<p class="eyebrow head">registrar_venda_fifo</p>
+<h2 class="r1">O que acontece dentro da venda.</h2>
+<div class="route tight">
+<div class="rstep r2"><p class="num">1</p><h3>Travas</h3><p class="body">Exige login e cargo ativo: <span class="code">SESSAO_INVALIDA</span>, <span class="code">SEM_PERMISSAO</span>.</p></div>
+<div class="rstep r2"><p class="num">2</p><h3>Validações</h3><p class="body">Cliente obrigatório e existente, itens com quantidade válida.</p></div>
+<div class="rstep r3"><p class="num">3</p><h3>Preços</h3><p class="body">Lidos da tabela de produtos, nunca enviados pelo app.</p></div>
+<div class="rstep r3"><p class="num">4</p><h3>Venda</h3><p class="body">Grava em vendas, com o vendedor logado (<span class="code">auth.uid()</span>).</p></div>
+<div class="rstep r4"><p class="num">5</p><h3>Baixa FIFO</h3><p class="body">Lotes do mais antigo ao mais novo, travados com <span class="code">FOR UPDATE</span>.</p></div>
+<div class="rstep r4"><p class="num">6</p><h3>Resultado</h3><p class="body">Devolve valor, custo e lucro. Faltou estoque? Nada é gravado.</p></div>
+</div>
+
+</section>
+<section id="bd-venda" class="dark" data-transition="fade">
+<p class="eyebrow head">Função de venda</p>
+<h2 class="r1">O funcionário que não conseguia vender.</h2>
+<div class="ba">
+<div class="ba-card before r2">
+<p class="tag-line">Antes</p>
+<h3>Erro de estoque com estoque na prateleira</h3>
+<div class="ba-list">
+<p>Pelas regras RLS, só Admin e Gerente podem alterar os lotes.</p>
+<p>Para o funcionário, o banco escondia os lotes.</p>
+<p>A venda respondia <span class="code">ESTOQUE_INSUFICIENTE</span> mesmo havendo estoque.</p>
+</div>
+</div>
+<div class="ba-card after r3">
+<p class="tag-line">Depois</p>
+<h3>Função segura, com travas próprias</h3>
+<div class="ba-list">
+<p><span class="code">SECURITY DEFINER</span>: o funcionário baixa estoque só vendendo.</p>
+<p>Confere login, cargo ativo e cliente válido.</p>
+<p>O vendedor é quem está logado e o preço vem do banco, nunca do app.</p>
+<p>Uma transação só: se faltar estoque, nada é gravado.</p>
+</div>
+</div>
+</div>
+
+</section>
+<section id="seguranca" class="light" data-transition="fade">
+<div class="split">
+<div class="col-text">
+<p class="eyebrow head">Segurança</p>
+<h2 class="r1">Cada cargo vê só o que pode fazer.</h2>
+<div class="points">
+<div class="point r2"><h3>Login no servidor</h3><p class="body">A senha é conferida por uma Edge Function do Supabase.</p></div>
+<div class="point r3"><h3>Regra no banco</h3><p class="body">As permissões valem no próprio banco (RLS), não só no app.</p></div>
+<div class="point r4"><h3>Tela limpa</h3><p class="body">O app esconde os botões que o banco bloquearia.</p></div>
+</div>
+</div>
+<div class="col-vis r2">
+<table class="perm">
+<tr><th>Ação</th><th>Admin</th><th>Gerente</th><th>Funcionário</th></tr>
+<tr><td>Registrar vendas</td><td class="yes">Sim</td><td class="yes">Sim</td><td class="yes">Sim</td></tr>
+<tr><td>Produtos e estoque</td><td class="yes">Sim</td><td class="yes">Sim</td><td class="no">Não</td></tr>
+<tr><td>Fornecedores</td><td class="yes">Sim</td><td class="yes">Sim</td><td class="no">Não</td></tr>
+<tr><td>Cancelar venda</td><td class="yes">Sim</td><td class="yes">Sim</td><td class="no">Não</td></tr>
+<tr><td>Ver auditoria</td><td class="yes">Sim</td><td class="yes">Sim</td><td class="no">Não</td></tr>
+<tr><td>Excluir cadastros</td><td class="yes">Sim</td><td class="no">Não</td><td class="no">Não</td></tr>
+</table>
+</div>
+</div>
+
+</section>
+<section id="auditoria" class="gold" data-transition="fade">
+<div class="statement">
+<p class="eyebrow head">Auditoria automática</p>
+<h2 class="r1">Nada muda sem deixar rastro.</h2>
+<p class="lead r2">Gatilhos no banco registram sozinhos cada criação, edição e exclusão, com o usuário e o horário. Não depende do app lembrar de gravar.</p>
+<div class="tags r3">
+<p class="tag">Clientes</p>
+<p class="tag">Produtos</p>
+<p class="tag">Fornecedores</p>
+<p class="tag">Lotes de estoque</p>
+<p class="tag">Vendas</p>
+</div>
+</div>
+
+</section>
+<section id="bd-trigger" class="dark" data-transition="fade">
+<p class="eyebrow head">Triggers</p>
+<h2 class="r1">Anatomia do trigger de auditoria.</h2>
+<div class="split wide" style="margin-top:48px">
+<div class="col-text r2">
+<div class="codeblock">
+<p><span class="kw">CREATE TRIGGER</span> trg_auditoria_vendas</p>
+<p><span class="kw">AFTER</span> INSERT <span class="kw">OR</span> UPDATE <span class="kw">OR</span> DELETE</p>
+<p><span class="kw">ON</span> public.vendas</p>
+<p><span class="kw">FOR EACH ROW</span></p>
+<p><span class="kw">EXECUTE FUNCTION</span></p>
+<p>  public.fn_registrar_auditoria();</p>
+</div>
+<div class="trglist">
+<p>clientes</p><p>produtos</p><p>fornecedores</p><p>lotes_produto</p><p>vendas</p>
+</div>
+</div>
+<div class="col-vis points" style="margin-top:0">
+<div class="point r2"><h3><span class="code">TG_OP</span> diz a ação</h3><p class="body">Criar, editar ou excluir. Lote novo vira entrada de estoque, venda nova vira venda.</p></div>
+<div class="point r3"><h3><span class="code">OLD</span> e <span class="code">NEW</span> contam o que mudou</h3><p class="body">Exemplo: “Produto: Incenso (preço 10 → 12)”.</p></div>
+<div class="point r4"><h3>Origem da transação</h3><p class="body">Baixa de lote feita por uma venda é ignorada.</p></div>
+<div class="point r5"><h3><span class="code">auth.uid()</span> diz quem fez</h3><p class="body">Sem usuário: “Alteração direta no banco”.</p></div>
+</div>
+</div>
+
+</section>
+<section id="bd-auditoria" class="light" data-transition="fade">
+<p class="eyebrow head">Auditoria</p>
+<h2 class="r1">Por que a auditoria saiu do app.</h2>
+<div class="ba">
+<div class="ba-card before r2">
+<p class="tag-line">Quando o app gravava</p>
+<h3>Três brechas</h3>
+<div class="ba-list">
+<p>Alteração feita pelo painel do Supabase não era registrada.</p>
+<p>Se a internet caísse, o dado era salvo e a auditoria não.</p>
+<p>Qualquer usuário logado podia gravar um registro falso.</p>
+</div>
+</div>
+<div class="ba-card after r3">
+<p class="tag-line">Com triggers no banco</p>
+<h3>Mesma transação, sem brecha</h3>
+<div class="ba-list">
+<p>Ou a alteração e a auditoria ficam gravadas, ou nenhuma fica.</p>
+<p>Registra criar, editar, excluir, entrada de estoque e venda.</p>
+<p>Edição que não muda nada não vira registro.</p>
+<p>Alteração sem usuário aparece como “Alteração direta no banco”.</p>
+</div>
+</div>
+</div>
+
+</section>
+<section id="bd-views" class="dark" data-transition="fade">
+<p class="eyebrow head">Views de relatório</p>
+<h2 class="r1">O banco faz as contas, o app só exibe.</h2>
+<p class="vlabel r2">Vendas</p>
+<div class="vrow r2">
+<div class="vbox src"><h3>vendas</h3><p>tabela</p></div>
+<svg class="varrow" viewBox="0 0 48 28" aria-label="seta"><path d="M2 14 H40 M30 4 L44 14 L30 24" stroke="#D4AF37" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="vbox base"><h3>vendas_concluidas</h3><p>só as concluídas</p></div>
+<svg class="varrow" viewBox="0 0 48 28" aria-label="seta"><path d="M2 14 H40 M30 4 L44 14 L30 24" stroke="#D4AF37" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="vstack">
+<div class="vbox"><h3>faturamento_diario</h3><p>vendas, faturamento, itens e ticket médio</p></div>
+<div class="vbox"><h3>produtos_vendidos_diario</h3><p>quantidade, custo FIFO real e lucro</p></div>
+<div class="vbox"><h3>clientes_compras_diario</h3><p>compras e valor por cliente</p></div>
+</div>
+</div>
+<p class="vlabel r3">Estoque</p>
+<div class="vrow r3">
+<div class="vbox src"><h3>produtos + lotes</h3><p>tabelas</p></div>
+<svg class="varrow" viewBox="0 0 48 28" aria-label="seta"><path d="M2 14 H40 M30 4 L44 14 L30 24" stroke="#D4AF37" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="vbox base"><h3>saldo_produtos</h3><p>saldo e situação</p></div>
+<svg class="varrow" viewBox="0 0 48 28" aria-label="seta"><path d="M2 14 H40 M30 4 L44 14 L30 24" stroke="#D4AF37" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="vstack"><div class="vbox"><h3>estoque_baixo</h3><p>sem estoque ou com 10 unidades ou menos</p></div></div>
+</div>
+
+</section>
+<section id="bd-testes" class="light" data-transition="fade">
+<div class="split">
+<div class="col-text">
+<p class="eyebrow head">Testes</p>
+<h2 class="r1">Testado antes de ir para produção.</h2>
+<div class="points">
+<div class="point r2"><h3>Ambiente de teste</h3><p class="body">PostgreSQL 16 local, com as mesmas tabelas e regras RLS.</p></div>
+<div class="point r3"><h3>Duas rodadas</h3><p class="body">Cada script rodou duas vezes, sem quebrar nada.</p></div>
+<div class="point r4"><h3>Aplicado no Supabase</h3><p class="body">Em 19/11/2026, na ordem dos scripts, e conferido no banco.</p></div>
+</div>
+</div>
+<div class="col-vis checks">
+<div class="check r2"><p class="ok">OK</p><div><h3>Venda FIFO</h3><p class="body">5 unidades: 3 do lote mais antigo e 2 do seguinte.</p></div></div>
+<div class="check r3"><p class="ok">OK</p><div><h3>Bloqueios</h3><p class="body">Sem estoque, sem cliente ou usuário inativo: nada é gravado.</p></div></div>
+<div class="check r3"><p class="ok">OK</p><div><h3>Bug confirmado</h3><p class="body">A versão antiga recusava a venda do funcionário.</p></div></div>
+<div class="check r4"><p class="ok">OK</p><div><h3>Auditoria</h3><p class="body">Registra a venda com o vendedor e ignora as baixas de lote.</p></div></div>
+<div class="check r5"><p class="ok">OK</p><div><h3>Relatórios</h3><p class="body">Faturamento, ticket médio, custo e lucro conferidos à mão.</p></div></div>
+</div>
+</div>
+
+</section>
+<section id="numeros" class="dark" data-transition="fade">
+<p class="eyebrow head">O projeto em números</p>
+<h2 class="r1">Feito do zero pela equipe.</h2>
+<div class="stats">
+<div class="stat r2"><p class="big">19</p><p>telas no aplicativo</p></div>
+<div class="stat r2"><p class="big">9 mil</p><p>linhas de TypeScript, aproximadamente</p></div>
+<div class="stat r3"><p class="big">3</p><p>perfis de acesso com permissões próprias</p></div>
+<div class="stat r3"><p class="big">5</p><p>tabelas com auditoria automática</p></div>
+<div class="stat r4"><p class="big">6</p><p>views no banco para estoque e relatórios</p></div>
+<div class="stat r4"><p class="big">3</p><p>plataformas: Android, iOS e web</p></div>
+</div>
+
+</section>
+<section id="demo" class="light" data-transition="fade">
+<p class="eyebrow head">Demonstração ao vivo</p>
+<h2 class="r1">Vamos ver funcionando.</h2>
+<div class="route">
+<div class="rstep r2"><p class="num">1</p><h3>Login e dashboard</h3><p class="body">Entrar e mostrar faturamento, vendas e estoque baixo.</p></div>
+<div class="rstep r2"><p class="num">2</p><h3>Cliente novo</h3><p class="body">Validar o CPF e preencher o endereço pelo CEP.</p></div>
+<div class="rstep r3"><p class="num">3</p><h3>Nova venda</h3><p class="body">Achar o produto pelo leitor e ver a baixa nos lotes.</p></div>
+<div class="rstep r3"><p class="num">4</p><h3>Relatórios</h3><p class="body">Conferir os números e exportar para Excel.</p></div>
+<div class="rstep r4"><p class="num">5</p><h3>Etiquetas e auditoria</h3><p class="body">Gerar uma folha e ver o rastro do que foi feito.</p></div>
+</div>
+
+</section>
+<section id="proximos" class="dark" data-transition="fade">
+<p class="eyebrow head">Próximos passos</p>
+<h2 class="r1">Para onde o Salamandra pode ir.</h2>
+<div class="cards c3">
+<div class="card r2"><p class="num">01</p><h3>Publicar nas lojas</h3><p class="body">Gerar o app próprio para Play Store e App Store, sem depender do Expo Go.</p></div>
+<div class="card r3"><p class="num">02</p><h3>Avisos de estoque</h3><p class="body">Notificação no celular quando um produto chegar ao estoque baixo.</p></div>
+<div class="card r4"><p class="num">03</p><h3>Modo offline</h3><p class="body">Registrar vendas sem internet e sincronizar depois.</p></div>
+</div>
+
+</section>
+<section id="obrigado" class="dark">
+<svg class="cover-ring" viewBox="0 0 900 900" aria-label="círculo decorativo"><circle cx="450" cy="450" r="448" fill="none" stroke="#36322A" stroke-width="2"/></svg>
+<svg class="cover-ring2" viewBox="0 0 500 500" aria-label="círculo decorativo"><circle cx="250" cy="250" r="248" fill="none" stroke="#D4AF37" stroke-width="2"/></svg>
+<svg class="cover-dot" viewBox="0 0 60 60" aria-label="ponto decorativo"><circle cx="30" cy="30" r="30" fill="#D4AF37"/></svg>
+<div class="end">
+<div>
+<p class="eyebrow head">Obrigado</p>
+<h1 class="r1">Perguntas?</h1>
+</div>
+<div class="team r2">
+<div class="member"><h3>Thiago Sanchez</h3><p>Equipe Salamandra</p></div>
+<div class="member"><h3>Leonardo Lacerda</h3><p>Equipe Salamandra</p></div>
+<div class="member"><h3>Thiago Marcelo</h3><p>Equipe Salamandra</p></div>
+<div class="member"><h3>João Vitor Bury Aguilar</h3><p>Equipe Salamandra</p></div>
+</div>
+</div>
+
+</section>
+</div>
+<div id="bar"></div>
+<div id="hud"></div>
+<script>
+(function () {
+  var TEMPO = 5000; // milissegundos por slide
+  var slides = Array.prototype.slice.call(document.querySelectorAll('#stage > section'));
+  var stage = document.getElementById('stage'), bar = document.getElementById('bar'), hud = document.getElementById('hud');
+  var atual = 0, pausado = false, inicio = 0, restante = TEMPO, hudTimer;
+  function escalar() {
+    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    stage.style.transform = 'scale(' + s + ') translate(-50%, -50%)';
+  }
+  function mostrarHud() {
+    hud.textContent = (atual + 1) + ' / ' + slides.length + (pausado ? '  ·  PAUSADO (P continua)' : '  ·  P pausa  ·  ← → navega  ·  F tela cheia');
+    document.body.classList.add('show-hud');
+    clearTimeout(hudTimer);
+    if (!pausado) hudTimer = setTimeout(function () { document.body.classList.remove('show-hud'); }, 2500);
+  }
+  function ir(n) {
+    slides[atual].classList.remove('on');
+    atual = (n + slides.length) % slides.length; // volta ao início depois do último
+    slides[atual].classList.add('on');
+    restante = TEMPO; inicio = performance.now();
+  }
+  function tick(t) {
+    if (!pausado) {
+      var passou = t - inicio;
+      bar.style.width = Math.min(100, (TEMPO - restante + passou) / TEMPO * 100) + '%';
+      if (passou >= restante) ir(atual + 1);
+    }
+    requestAnimationFrame(tick);
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { ir(atual + 1); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { ir(atual - 1); e.preventDefault(); }
+    else if (e.key === 'Home') ir(0);
+    else if (e.key === 'p' || e.key === 'P') {
+      if (pausado) { pausado = false; inicio = performance.now(); }
+      else { pausado = true; restante = restante - (performance.now() - inicio); }
+    }
+    else if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen();
+    }
+    else return;
+    mostrarHud();
+  });
+  document.addEventListener('click', function () { ir(atual + 1); mostrarHud(); });
+  window.addEventListener('resize', escalar);
+  escalar(); ir(0); mostrarHud(); requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
